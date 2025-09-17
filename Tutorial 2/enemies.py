@@ -1,6 +1,16 @@
 import pygame
 from game_object import GameObject # Player class inherits from GameObject
 
+EnemySprites = {
+    'snail': [
+        'graphics/Enemies/snail1.png',
+        'graphics/Enemies/snail2.png'
+        ],
+    'fly': [
+        'graphics/Enemies/fly1.png',
+        'graphics/Enemies/fly2.png'
+        ]
+    }
 
 class Enemy(GameObject):
     def __init__(self, utils, ground_rect):
@@ -12,16 +22,7 @@ class Enemy(GameObject):
         self.ground_rect = ground_rect
 
         # Load sprites
-        self.enemy_sprites = {
-            'snail': [
-                utils.load_image(utils.resource_path('graphics/Enemies/snail1.png')),
-                utils.load_image(utils.resource_path('graphics/Enemies/snail2.png'))
-                ],
-            'fly': [
-                utils.load_image(utils.resource_path('graphics/Enemies/fly1.png')),
-                utils.load_image(utils.resource_path('graphics/Enemies/fly2.png'))
-                ]
-            }
+        self.enemy_sprites = EnemySprites
 
         # Initial state
         self.index = 0
